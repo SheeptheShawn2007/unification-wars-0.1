@@ -10,4 +10,6 @@ damage = 3
 damageVar = 1
 selfPos = Array[int]([1, 2])
 tarPos = Array[int]([1, 2])
+animNameHit = "strikeHit"
+animNameMiss = "strikeMiss"
 metadata/_custom_type_script = "uid://b3exfua6kxbit"

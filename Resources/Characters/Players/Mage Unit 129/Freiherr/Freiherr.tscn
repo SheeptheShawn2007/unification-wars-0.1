@@ -38,4 +38,4 @@ metadata/_custom_type_script = "uid://07b6qvrvld8d"
 position = Vector2(0, -255.60155)
 scale = Vector2(0.61007464, 0.8422059)
 sprite_frames = ExtResource("11_vy4a8")
-animation = &"Idle"
+animation = &"idle"

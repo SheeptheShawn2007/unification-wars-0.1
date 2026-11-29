@@ -11,4 +11,6 @@ damageVar = 2
 selfPos = Array[int]([3, 4])
 tarPos = Array[int]([1, 2, 3, 4])
 accuracyBonus = 5
+animNameHit = "shotHit"
+animNameMiss = "shotMiss"
 metadata/_custom_type_script = "uid://b3exfua6kxbit"

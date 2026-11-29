@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dx0ub6krncnrw"
-path="res://.godot/imported/PlaceholderIdleAstArms.png-68f6c19edb47bbc76d440227ae0b1ee7.ctex"
+uid="uid://cjjvibj6xnyfl"
+path="res://.godot/imported/blockingSallet.png-9cba43e8b64032a17fe089da5f710d7d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Sprites/Enemy/AstrigianArmsman/PlaceholderIdleAstArms.png"
-dest_files=["res://.godot/imported/PlaceholderIdleAstArms.png-68f6c19edb47bbc76d440227ae0b1ee7.ctex"]
+source_file="res://Art/Sprites/Enemy/AstrigianArmsman/blockingSallet.png"
+dest_files=["res://.godot/imported/blockingSallet.png-9cba43e8b64032a17fe089da5f710d7d.ctex"]
 
 [params]
 

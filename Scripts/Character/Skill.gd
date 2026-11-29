@@ -26,6 +26,8 @@ enum TargetType {
 @export var ignoreDefense: bool 
 @export var ignoreStealth: bool 
 @export var ignoreOffense: bool 
+@export var animNameHit: String
+@export var animNameMiss: String
 
 func onUse(user: Character, target: Character, battleManager: BattleManager):
     pass

@@ -13,4 +13,6 @@ tarPos = Array[int]([1, 2, 3])
 timeCost = 1
 pierce = 1
 accuracyBonus = 15
+animNameHit = "shotHit"
+animNameMiss = "shotMiss"
 metadata/_custom_type_script = "uid://b3exfua6kxbit"

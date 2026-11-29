@@ -14,4 +14,6 @@ ignoreDodge = true
 ignoreDefense = true
 ignoreStealth = true
 ignoreOffense = true
+animNameHit = "blessBullet"
+animNameMiss = "blessBullet"
 metadata/_custom_type_script = "uid://b3exfua6kxbit"

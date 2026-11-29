@@ -9,6 +9,6 @@ animations = [{
 "texture": ExtResource("1_c28yl")
 }],
 "loop": 1,
-"name": &"Idle",
+"name": &"idle",
 "speed": 5.0
 }]

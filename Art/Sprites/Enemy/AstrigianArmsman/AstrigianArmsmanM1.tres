@@ -1,0 +1,67 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://b3k1xi5xy0flf"]
+
+[ext_resource type="Texture2D" uid="uid://cjjvibj6xnyfl" path="res://Art/Sprites/Enemy/AstrigianArmsman/blockingSallet.png" id="1_3evib"]
+[ext_resource type="Texture2D" uid="uid://bbf8c646vdlxr" path="res://Art/Sprites/Enemy/AstrigianArmsman/idleSallet.png" id="1_bu8hc"]
+[ext_resource type="Texture2D" uid="uid://bg5xbo6le4va5" path="res://Art/Sprites/Enemy/AstrigianArmsman/blessSallet.png" id="1_nsb1v"]
+[ext_resource type="Texture2D" uid="uid://c40g5agv6nrjg" path="res://Art/Sprites/Enemy/AstrigianArmsman/swingHitSallet.png" id="2_gdpm5"]
+[ext_resource type="Texture2D" uid="uid://cykexumfpxqft" path="res://Art/Sprites/Enemy/AstrigianArmsman/swingMissSallet.png" id="3_3evib"]
+[ext_resource type="Texture2D" uid="uid://by7ms3kecndnp" path="res://Art/Sprites/Enemy/AstrigianArmsman/aimingSallet.png" id="4_heotd"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_nsb1v")
+}],
+"loop": 1,
+"name": &"blessBullet",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3evib")
+}],
+"loop": 1,
+"name": &"damage",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_bu8hc")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_heotd")
+}],
+"loop": 1,
+"name": &"shotHit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_heotd")
+}],
+"loop": 1,
+"name": &"shotMiss",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gdpm5")
+}],
+"loop": 1,
+"name": &"strikeHit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_3evib")
+}],
+"loop": 1,
+"name": &"strikeMiss",
+"speed": 5.0
+}]

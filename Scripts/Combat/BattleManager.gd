@@ -195,8 +195,7 @@ func resolveTargets(targets: Array) -> Array[Character]:
     
     return resolvedTargets
 
-func playAttackSequence(user: Character, results: Array) -> void:
-    print("PAS: called with ", results.size(), " results")
+func playAttackSequence(user: Character, results: Array, skill: Skill) -> void:
     if results.is_empty():
         return
 
@@ -205,12 +204,11 @@ func playAttackSequence(user: Character, results: Array) -> void:
         participants.append(r["target"])
 
     var dir := 1.0 if isPlayerCharacter(user) else -1.0
+    var anyHit = results.any(func(r): return r["hit"])
 
-    print("PAS: before dim tween")
     var dimTween := create_tween()
     dimTween.tween_property(dimOverlay, "color:a", 0.75, 0.2)
     await dimTween.finished
-    print("PAS: after dim tween")
 
     var proxies: Array[AnimatedSprite2D] = []
     var proxyHit: Array[bool] = []
@@ -223,39 +221,32 @@ func playAttackSequence(user: Character, results: Array) -> void:
         highlightLayer.add_child(userProxy)
         var userRest := Vector2(startX, 0)
         userProxy.position = userRest
-        userProxy.scale *= 2.0
+        userProxy.scale *= 1.5
         proxies.append(userProxy)
         proxyHit.append(true)
         restPositions.append(userRest)
-    else:
-        print("PAS: WARNING user has no valid animatedSprite, proxy not created")
 
     for i in results.size():
         var t = results[i]["target"]
         if not is_instance_valid(t) or not t.animatedSprite:
-            print("PAS: WARNING target ", i, " has no valid animatedSprite, skipped")
             continue
         var proxy := t.animatedSprite.duplicate() as AnimatedSprite2D
         highlightLayer.add_child(proxy)
         var restPos := Vector2(startX + (i + 1) * spacing, 0)
         proxy.position = restPos
-        proxy.scale *= 2.0
+        proxy.scale *= 1.5
         proxies.append(proxy)
         proxyHit.append(results[i]["hit"])
         restPositions.append(restPos)
 
-    print("PAS: built ", proxies.size(), " proxies")
-
     if proxies.size() > 0:
-        print("PAS: before lunge")
         var lunge := create_tween()
-        lunge.tween_property(proxies[0], "position", restPositions[0] + Vector2(30, 0), 0.15)\
+        lunge.tween_property(proxies[0], "position", restPositions[0] + Vector2(30 * dir, 0), 0.15)\
             .set_trans(Tween.TRANS_QUAD)
         await lunge.finished
-        print("PAS: after lunge, before attack anim")
 
-        await playAnimOrFallback(proxies[0], "attack")
-        print("PAS: after attack anim")
+        var attackerAnim = skill.animNameHit if anyHit else skill.animNameMiss
+        await playAnimOrFallback(proxies[0], attackerAnim)
 
         var recover := create_tween()
         recover.tween_property(proxies[0], "position", restPositions[0], 0.15)
@@ -266,27 +257,23 @@ func playAttackSequence(user: Character, results: Array) -> void:
         proxies[i].play(pickAnim(proxies[i], animName))
         var flinch := create_tween()
         if proxyHit[i]:
-            flinch.tween_property(proxies[i], "position", restPositions[i] + Vector2(15, 0), 0.08)
+            flinch.tween_property(proxies[i], "position", restPositions[i] + Vector2(15 * dir, 0), 0.08)
             flinch.tween_property(proxies[i], "position", restPositions[i], 0.12)
 
     if proxies.size() > 1:
-        print("PAS: before target hit/dodge anim")
         var lastAnim = "hit" if proxyHit[1] else "dodge"
         await playAnimOrFallback(proxies[1], lastAnim)
-        print("PAS: after target hit/dodge anim")
 
     for proxy in proxies:
         proxy.queue_free()
-    print("PAS: before undim")
     var undimTween := create_tween()
     undimTween.tween_property(dimOverlay, "color:a", 0.0, 0.2)
     await undimTween.finished
-    print("PAS: done")
 
 func pickAnim(sprite: AnimatedSprite2D, animName: String) -> String:
     if sprite and sprite.sprite_frames and sprite.sprite_frames.has_animation(animName):
         return animName
-    return "Idle"
+    return "idle"
 
 func playAnimOrFallback(sprite: AnimatedSprite2D, animName: String) -> void:
     if sprite == null or not is_instance_valid(sprite) or sprite.sprite_frames == null:
@@ -420,7 +407,7 @@ func executeSkill(user: Character, skill: Skill, target: Character = null):
                 user.onKill(self)
                 skill.onKill(user, self)
 
-    await playAttackSequence(user, attackResults)
+    await playAttackSequence(user, attackResults, skill)
 
     state = GameState.ENDING
     turnQueue.resetTimer(user, skill.timeCost, self)

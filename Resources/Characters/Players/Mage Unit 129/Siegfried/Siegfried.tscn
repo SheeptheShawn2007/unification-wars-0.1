@@ -38,4 +38,4 @@ keywords = Array[int]([1, 14, 16, 17, 18, 23])
 position = Vector2(1.9999999, -254)
 scale = Vector2(0.4405411, 1.1373042)
 sprite_frames = ExtResource("12_c7wxx")
-animation = &"Idle"
+animation = &"idle"
